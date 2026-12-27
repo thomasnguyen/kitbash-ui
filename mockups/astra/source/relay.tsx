@@ -1,5 +1,5 @@
 import { land } from "./motion";
-import { useState, memo, useLayoutEffect, useRef } from "react";
+import { useState, memo } from "react";
 import { createRoot } from "react-dom/client";
 import {
   isoFloor,
@@ -68,16 +68,8 @@ const orders: {
   },
 ];
 const Factory = memo(function Factory({ gate, inspect }: { gate: Status; inspect: (id: number) => void }) {
-  const floor = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    // Normalize SVG outline lengths so small windows and long walls finish together.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (const edge of floor.current!.querySelectorAll(".draft :is(polygon,rect,line,polyline,path)")) {
-      if (!edge.closest("[stroke-dasharray],[data-critter],[style*='animation']")) edge.setAttribute("pathLength", "1");
-    }
-  }, []);
   return (
-    <div className="drawing" ref={floor}>
+    <div className="drawing">
       <div className="caption">
         <div className="row">
           <h1>

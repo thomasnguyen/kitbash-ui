@@ -26,16 +26,16 @@
   dialog[open] {
     animation: answer var(--dur-base) var(--ease-glide);
   }
-  .assemble {
+  .assemble[data-entrance] {
     animation: seat var(--dur-stage) var(--ease-pop) calc(var(--i) * 40ms) backwards;
   }
-  .parcel {
+  .parcel[data-entrance] {
     animation: drop-load var(--dur-arrive) var(--ease-snap) calc(var(--i) * 40ms) backwards;
   }
-  .draft [pathLength] {
+  .draft [data-entrance] {
     animation: trace var(--dur-hero) var(--ease-glide) calc(var(--i) * 40ms) backwards;
   }
-  .draft {
+  .draft[data-entrance] {
     animation: etch var(--dur-stage) var(--ease-glide) calc(var(--i) * 40ms) backwards;
   }
 }

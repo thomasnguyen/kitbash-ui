@@ -1,4 +1,5 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, type ReactNode } from "react";
+import { playEntrance } from "./motion";
 import {
   Button,
   Critter,
@@ -44,6 +45,7 @@ export function Icon({ name, size = 17 }: { name: keyof typeof paths; size?: num
 }
 
 export function Frame({ folio, children }: { folio?: boolean; children: ReactNode }) {
+  useLayoutEffect(playEntrance, []);
   const [paused, setPaused] = useState(false);
   const [sheet, setSheet] = useState(location.hash === "#kit");
   useEffect(() => {
