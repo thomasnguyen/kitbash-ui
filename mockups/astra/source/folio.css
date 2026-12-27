@@ -1,0 +1,362 @@
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "./common.css";
+@font-face {
+  font-display: swap;
+  font-family: Folio;
+  src: url(./fonts/fraunces-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+@theme inline {
+  --font-label: "IBM Plex Mono", monospace;
+}
+:root {
+  --font-label: "IBM Plex Mono", monospace;
+  --font-display: Folio, serif;
+  --bar: 84px;
+}
+.label {
+  font-weight: 500;
+}
+.mast {
+  border: 0;
+}
+.mast-inner,
+.report,
+.sheet-title,
+.samples {
+  width: 89%;
+  max-width: 1344px;
+  margin: auto;
+  padding-inline: 0;
+}
+.mast-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  border-bottom: 1px solid var(--bl-line);
+  height: var(--bar);
+}
+.brand,
+h1,
+.route-title h2,
+.sheet-title h2,
+.sample [data-part="title"],
+dialog [data-part="title"] {
+  font-family: var(--font-display);
+  font-weight: 460;
+}
+.brand {
+  font-size: 29px;
+  letter-spacing: -0.04em;
+  justify-self: start;
+}
+.mast .edition {
+  display: none;
+}
+nav {
+  margin: 0;
+  gap: 40px;
+}
+nav a {
+  font-weight: 500;
+  font-size: 16px;
+}
+nav a[aria-current] {
+  border-color: var(--bl-ink);
+}
+.report {
+  min-height: calc(100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+  padding: 32px 0 34px;
+  flex: 1;
+}
+.plate {
+  margin-right: 0;
+}
+.plate svg {
+  overflow: visible;
+}
+.brief {
+  padding-bottom: 10px;
+}
+h1 {
+  font-size: 84px;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.lead {
+  margin-top: 26px;
+  font-size: 26px;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+.lead .num {
+  font-size: 0.95em;
+}
+.note {
+  color: var(--bl-ink-2);
+  font-size: 18px;
+  line-height: 1.62;
+  margin-top: 14px;
+  max-width: 43ch;
+}
+.actions {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  min-height: 47px;
+}
+.actions button {
+  height: 47px;
+  padding-inline: 20px;
+  font-size: 16px;
+  gap: 24px;
+}
+.route {
+  border-top: 1px solid var(--bl-edge);
+  padding: 24px 0 36px;
+}
+.route-title,
+.route ol,
+.route li,
+.stage {
+  display: flex;
+  align-items: center;
+}
+.route-title {
+  justify-content: space-between;
+}
+.route-title h2 {
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+.route-title .num {
+  color: var(--bl-ink-3);
+  font-size: 14px;
+}
+.route ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 24px;
+}
+.route li {
+  gap: 20px;
+}
+.route li + li {
+  border-left: 1px solid var(--bl-line);
+  padding-left: 2.45vw;
+}
+.route li > svg {
+  width: 84px;
+  height: 84px;
+}
+.stage {
+  font-weight: 600;
+  font-size: 19px;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.stage span {
+  font-weight: 400;
+  color: var(--bl-ink-3);
+  font-size: 15px;
+}
+.route .label,
+.actions .label {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 14px;
+  color: inherit;
+}
+.route .label {
+  font-size: 13px;
+}
+.sheet {
+  padding-inline: 0;
+}
+.sheet-title {
+  margin-bottom: 28px;
+}
+.sheet-title h2 {
+  font-size: 48px;
+}
+.sample [data-part="title"],
+dialog [data-part="title"] {
+  font-size: 22px;
+}
+.sample {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--bl-edge);
+  background: transparent;
+}
+.sample > span[aria-hidden] {
+  display: none;
+}
+.sample > [data-part="header"],
+.sample > [data-part="body"]:not(:has(table:not(.sr-only))) {
+  padding-inline: 0;
+}
+.samples {
+  gap: 32px 48px;
+  grid-template-columns: 1fr 1.25fr 1fr;
+}
+.sample table td:first-child,
+.sample table th:first-child {
+  padding-left: 0;
+}
+.sample table td:last-child,
+.sample table th:last-child {
+  padding-right: 0;
+}
+.sample .big {
+  font-size: 30px;
+}
+@media (max-width: 1250px) {
+  h1 {
+    font-size: 68px;
+  }
+  .note {
+    font-size: 16px;
+  }
+  .route li {
+    gap: 12px;
+  }
+  .route li + li {
+    padding-left: 1.5vw;
+  }
+  .route li > svg {
+    width: 66px;
+    height: 66px;
+  }
+  .samples {
+    gap: 28px;
+  }
+}
+@media (max-width: 1050px) {
+  .samples {
+    grid-template-columns: 1fr 1fr;
+  }
+  .route ol {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 24px;
+  }
+  .route li:nth-child(3) {
+    border: 0;
+    padding-left: 0;
+  }
+  h1 {
+    font-size: 52px;
+  }
+  .lead {
+    font-size: 22px;
+  }
+  .spread {
+    gap: 2%;
+    grid-template-columns: 42% minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --bar: 66px;
+  }
+  .mast-inner {
+    display: flex;
+  }
+  .mast-inner,
+  .report,
+  .samples,
+  .sheet-title {
+    width: 90%;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  nav {
+    gap: 14px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .spread {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 30px 0 24px;
+    gap: 12px;
+  }
+  .brief {
+    padding: 0;
+  }
+  h1 {
+    font-size: 48px;
+  }
+  .lead {
+    margin-top: 12px;
+    font-size: 21px;
+  }
+  .note {
+    margin-top: 9px;
+    line-height: 1.5;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .actions button {
+    height: 42px;
+    font-size: 15px;
+  }
+  .plate {
+    margin-right: 0;
+  }
+  .route {
+    padding: 20px 0 32px;
+  }
+  .route ol {
+    gap: 20px 10px;
+    margin-top: 20px;
+  }
+  .route-title h2 {
+    font-size: 23px;
+  }
+  .route-title .num {
+    font-size: 12px;
+  }
+  .route li,
+  .route li + li {
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stage {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .stage span {
+    font-size: 14px;
+  }
+  .route .label {
+    font-size: 12px;
+  }
+  .samples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet-title h2 {
+    font-size: 34px;
+  }
+}

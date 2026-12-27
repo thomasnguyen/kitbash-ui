@@ -1,0 +1,72 @@
+@theme static {
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.18);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-instant: 120ms;
+  --dur-quick: 160ms;
+  --dur-base: 220ms;
+  --dur-arrive: 360ms;
+  --dur-stage: 500ms;
+  --dur-hero: 900ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a,
+  input,
+  select {
+    transition:
+      color var(--dur-quick) var(--ease-glide),
+      background-color var(--dur-quick) var(--ease-glide),
+      border-color var(--dur-quick) var(--ease-glide),
+      transform var(--dur-instant) var(--ease-glide);
+  }
+  button:active {
+    transition-duration: var(--dur-instant);
+  }
+  dialog[open] {
+    animation: answer var(--dur-base) var(--ease-glide);
+  }
+  .assemble {
+    animation: seat var(--dur-stage) var(--ease-pop) calc(var(--i) * 40ms) backwards;
+  }
+  .parcel {
+    animation: drop-load var(--dur-arrive) var(--ease-snap) calc(var(--i) * 40ms) backwards;
+  }
+  .draft [pathLength] {
+    animation: trace var(--dur-hero) var(--ease-glide) calc(var(--i) * 40ms) backwards;
+  }
+  .draft {
+    animation: etch var(--dur-stage) var(--ease-glide) calc(var(--i) * 40ms) backwards;
+  }
+}
+@keyframes answer {
+  from {
+    transform: translateY(6px);
+    opacity: 0.5;
+  }
+}
+@keyframes seat {
+  from {
+    transform: translateY(-32px);
+    opacity: 0.18;
+  }
+}
+@keyframes drop-load {
+  from {
+    transform: translateY(-42px);
+    opacity: 0.12;
+  }
+}
+@keyframes etch {
+  from {
+    opacity: 0.5;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
