@@ -31,4 +31,15 @@ The report explains what changes for a user before asking for approval. The crew
 
 **Adoption** — Use the report layout and theme with your release state and existing `Dialog`. The staged assembly and crate landing wrap the scene parts locally. Both entrances are mockup exceptions to Kitbash’s usual motion rule.
 
+## 3 · Relay for PRs
+
+Relay rebuilt around one developer's day: about 10 to 15 PRs, two stacks, and a teammate reviewing every one.
+
+- **What needs you comes first.** Yellow only ever means you. Blue means a teammate has it.
+- **A stack is a pile of crates.** Each PR stands on the one it depends on. Feedback on the bottom PR updates every PR above it right away, then checks them all again.
+- **Proof before review.** Each PR shows before and after screenshots, the steps an agent tried, three separate judges and a final ready check. It stays a draft until you mark it ready.
+- **Only big design questions stop for you.** They come with two options and the agent's pick.
+
+**Adoption** — Connect GitHub PRs, reviews and base branches to `stacks-data.ts`. The pile, proof view and PR row are local prototypes. The screenshots are drawn stand-ins, and **Play review feedback** runs a scripted demo.
+
 All examples use fictional, in-memory data. Reload to reset.

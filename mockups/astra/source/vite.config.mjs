@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 
 const root = import.meta.dirname;
 export default defineConfig(({ mode }) => {
-  const relay = mode === "relay";
+  const relay = mode !== "folio";
   const fonts = relay
     ? ["fonts/space-grotesk.txt", "fonts/geist-mono.txt"]
     : [
@@ -35,7 +35,9 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: resolve(root, ".."),
       emptyOutDir: false,
-      rollupOptions: { input: resolve(root, relay ? "1-relay.html" : "2-folio.html") },
+      rollupOptions: {
+        input: resolve(root, { relay: "1-relay.html", folio: "2-folio.html", stacks: "3-relay-stacks.html" }[mode]),
+      },
     },
   };
 });
