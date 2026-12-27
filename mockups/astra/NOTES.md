@@ -8,12 +8,12 @@ At 1440 × 900 the control room spends its first 300 pixels on six metrics. The 
 
 ## Priority by impact for effort
 
-| Tier | Change |
-| --- | --- |
-| S | Put the current task first. Keep one place to act and move cost, yield and history into details. |
-| A | Use sentence case for task titles, mono for measured values and short labels for states. Give each order its worker’s full silhouette. |
-| B | Link the scene and list by ID. Let either open the same order and reflect approval at the gate. |
-| C | Offer a one-time scene entrance for demos. Keep it optional in tools people reopen all day. |
+| Tier | Change                                                                                                                                 |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| S    | Put the current task first. Keep one place to act and move cost, yield and history into details.                                       |
+| A    | Use sentence case for task titles, mono for measured values and short labels for states. Give each order its worker’s full silhouette. |
+| B    | Link the scene and list by ID. Let either open the same order and reflect approval at the gate.                                        |
+| C    | Offer a one-time scene entrance for demos. Keep it optional in tools people reopen all day.                                            |
 
 ## 1 · Relay
 

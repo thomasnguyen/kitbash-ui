@@ -36,7 +36,10 @@ export default defineConfig(({ mode }) => {
       outDir: resolve(root, ".."),
       emptyOutDir: false,
       rollupOptions: {
-        input: resolve(root, { relay: "1-relay.html", folio: "2-folio.html", stacks: "3-relay-stacks.html" }[mode]),
+        input: resolve(
+          root,
+          { relay: "1-relay.html", folio: "2-folio.html", stacks: "3-relay-stacks.html" }[mode] ?? "1-relay.html",
+        ),
       },
     },
   };
